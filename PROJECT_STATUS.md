@@ -1,6 +1,8 @@
 # PROJECT_STATUS — Memo
 
-Última atualização: 2026-12-16 · Versão 0.1.0 (incremento 1)
+Última atualização: 2026-12-16 · Versão 0.1.3
+
+Repositório público: https://github.com/welington2001/memo (PolyForm Noncommercial 1.0.0; CI com pytest no GitHub Actions passando).
 
 ## Concluído e validado
 
