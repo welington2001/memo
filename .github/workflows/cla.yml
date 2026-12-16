@@ -1,0 +1,41 @@
+# CLA automático: cada contribuidor assina uma vez, comentando a frase no pull request.
+# Não faz checkout do código do PR (seguro com pull_request_target). Assinaturas no branch cla-signatures.
+name: CLA
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+    types: [opened, closed, synchronize]
+
+permissions:
+  actions: write
+  contents: write        # grava as assinaturas no branch cla-signatures
+  pull-requests: write
+  statuses: write
+
+jobs:
+  cla:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
+       (github.event.comment.body == 'recheck' ||
+        github.event.comment.body == 'Li o CLA e concordo com seus termos'))
+    steps:
+      - uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08 # v2.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          path-to-document: https://github.com/welington2001/memo/blob/main/CLA.md
+          path-to-signatures: signatures/v1/cla.json
+          branch: cla-signatures
+          allowlist: welington2001,dependabot[bot],github-actions[bot]
+          custom-pr-sign-comment: Li o CLA e concordo com seus termos
+          custom-notsigned-prcomment: >-
+            Obrigado pela contribuição! 🐘 Antes de aceitarmos seu pull request, pedimos que você leia o
+            [Acordo de Licença de Contribuidor (CLA)](https://github.com/welington2001/memo/blob/main/CLA.md)
+            e, se concordar, comente exatamente a frase abaixo. É só uma vez, vale para as próximas contribuições.
+          custom-allsigned-prcomment: Todos os autores assinaram o CLA. Obrigado! ✅
+          signed-commit-message: "CLA: $contributorName assinou no PR #$pullRequestNo"
+          create-file-commit-message: "CLA: cria o registro de assinaturas"
+          lock-pullrequest-aftermerge: false

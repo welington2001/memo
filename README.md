@@ -70,7 +70,7 @@ Documentação: [ARCHITECTURE](docs/ARCHITECTURE.md) · [AI_PROVIDERS](docs/AI_P
 ## Contribuindo
 
 Contribuições são muito bem-vindas! Leia o [CONTRIBUTING.md](CONTRIBUTING.md) e o
-[código de conduta](CODE_OF_CONDUCT.md). Vulnerabilidades: veja [SECURITY.md](SECURITY.md).
+[código de conduta](CODE_OF_CONDUCT.md). No primeiro pull request você assina o [CLA](CLA.md) com um comentário. Vulnerabilidades: veja [SECURITY.md](SECURITY.md).
 
 ## Licença
 

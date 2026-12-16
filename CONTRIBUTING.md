@@ -29,9 +29,13 @@ Os testes simulam os provedores de IA; você não precisa de nenhuma chave de AP
 ## Pull requests
 1. Faça um fork e crie um branch a partir de `main`.
 2. Mantenha o PR pequeno e focado; descreva o que mudou e como testou.
-3. O CI precisa passar.
+3. O CI precisa passar e o CLA precisa estar assinado.
 
-Ao enviar uma contribuição, você concorda que ela seja distribuída sob a mesma licença do projeto ([LICENSE](LICENSE)).
+## Acordo de contribuidor (CLA)
+No seu primeiro pull request, um bot pede que você leia o [CLA](CLA.md) e, se concordar, comente
+**`Li o CLA e concordo com seus termos`**. É uma vez só e vale para as próximas contribuições.
+Você continua autor do seu código; o acordo permite que o projeto siga distribuindo o Memo, inclusive sob
+outras licenças, e garante que sempre haverá uma versão aberta para uso não comercial.
 
 ## Segurança
 Encontrou uma vulnerabilidade? **Não abra uma issue pública.** Veja [SECURITY.md](SECURITY.md).

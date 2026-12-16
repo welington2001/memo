@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.1.4 — 2026-12-16
+- CLA automático (CLA Assistant Lite, versão fixada por hash): contribuidores assinam comentando no PR;
+  assinaturas guardadas no branch `cla-signatures`.
+
 ## 0.1.3 — 2026-12-16
 - Projeto publicado como código aberto não comercial (PolyForm Noncommercial 1.0.0), com guia de contribuição,
   código de conduta, política de segurança, modelos de issue/PR e CI que roda os testes.
