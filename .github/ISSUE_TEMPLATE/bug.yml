@@ -1,0 +1,13 @@
+name: Relatar um problema
+description: Algo não está funcionando como deveria
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: O que aconteceu?, description: "Não cole chaves de API nem transcrições privadas." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Como reproduzir }
+  - type: textarea
+    attributes: { label: O que você esperava? }
+  - type: input
+    attributes: { label: Ambiente, placeholder: "ex.: Windows 11, Chrome 140, Python 3.13" }

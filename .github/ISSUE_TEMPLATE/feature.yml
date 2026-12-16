@@ -1,0 +1,9 @@
+name: Sugerir uma ideia
+description: Uma funcionalidade ou melhoria para o Memo
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: Qual problema isso resolve? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Como você imagina a solução? }

@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.db
+storage/
+node_modules/
+.next/
+build/
+.dart_tool/
+.pytest_cache/
+.ruff_cache/
+*.log

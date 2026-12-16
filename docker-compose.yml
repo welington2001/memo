@@ -1,0 +1,51 @@
+# Memo — ambiente completo (API + worker + PostgreSQL/pgvector + Redis).
+# Uso: cp .env.example .env  (preencha as chaves)  &&  docker compose up -d --build
+services:
+  memo-postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: memo
+      POSTGRES_USER: memo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U memo"]
+      interval: 10s
+      retries: 5
+    restart: unless-stopped
+
+  memo-redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    restart: unless-stopped
+
+  memo-api:
+    build: ./apps/api
+    env_file: .env
+    environment:
+      MEMO_DATABASE_URL: postgresql+psycopg://memo:${POSTGRES_PASSWORD}@memo-postgres:5432/memo
+      MEMO_CELERY_BROKER_URL: redis://memo-redis:6379/0
+    volumes: [storage:/data/storage]
+    ports: ["8000:8000"]
+    depends_on:
+      memo-postgres: { condition: service_healthy }
+      memo-redis: { condition: service_started }
+    restart: unless-stopped
+
+  memo-worker:
+    build: ./apps/api
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "-l", "info", "--concurrency", "2"]
+    env_file: .env
+    environment:
+      MEMO_DATABASE_URL: postgresql+psycopg://memo:${POSTGRES_PASSWORD}@memo-postgres:5432/memo
+      MEMO_CELERY_BROKER_URL: redis://memo-redis:6379/0
+    volumes: [storage:/data/storage]  # áudio compartilhado com a API (trocar por R2/MinIO em produção)
+    depends_on: [memo-api]
+    healthcheck: { disable: true }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  storage:

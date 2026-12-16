@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Memo">
+  <!-- Símbolo Memo: elefantinho ("memória de elefante"). Orelhas + tromba formam um "M". -->
+  <rect width="64" height="64" rx="16" fill="#161616"/>
+  <!-- orelhas -->
+  <ellipse cx="16.5" cy="29" rx="10.5" ry="12.5" fill="#A6DB1F"/>
+  <ellipse cx="47.5" cy="29" rx="10.5" ry="12.5" fill="#A6DB1F"/>
+  <!-- cabeça -->
+  <circle cx="32" cy="29" r="14" fill="#CFFF3E"/>
+  <!-- tromba enrolada -->
+  <path d="M32 36 C32 45 31 50 36.5 50.5 C39.5 50.8 40.5 48.5 39.5 46.8" fill="none" stroke="#CFFF3E" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- olhos -->
+  <circle cx="26.5" cy="28" r="2.4" fill="#121407"/>
+  <circle cx="37.5" cy="28" r="2.4" fill="#121407"/>
+  <circle cx="27.3" cy="27.2" r=".8" fill="#FFFFFF"/>
+  <circle cx="38.3" cy="27.2" r=".8" fill="#FFFFFF"/>
+  <!-- faísca de memória -->
+  <circle cx="51" cy="11.5" r="3.6" fill="#9B7BFF"/>
+  <circle cx="45.2" cy="15.8" r="1.8" fill="#9B7BFF"/>
+</svg>
