@@ -14,7 +14,7 @@ Requer Python 3.12+.
 ```powershell
 cd apps/api
 python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\pip install -r requirements-dev.txt
 .\.venv\Scripts\python -m uvicorn app.main:app --port 8000
 ```
 

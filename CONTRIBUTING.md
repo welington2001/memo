@@ -12,7 +12,7 @@ Obrigado por querer ajudar! O Memo é um agente pessoal de memória construído 
 ```bash
 cd apps/api
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt        # Windows: .\.venv\Scripts\pip
+.venv/bin/pip install -r requirements-dev.txt    # Windows: .\.venv\Scripts\pip
 .venv/bin/python -m pytest -q
 .venv/bin/python -m uvicorn app.main:app --reload --port 8000
 ```
